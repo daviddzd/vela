@@ -1,0 +1,21 @@
+# Valores del reporte final que no están en las cifras generadas del proyecto, cada uno con su fuente.
+# Las demás cifras salen de las claves generadas por el script de números (scripts/build_biblia.sh --numeros).
+numeros:
+  rep.voz_meta_fa100:
+    texto: "10"
+    fuente: "Meta del equipo para el asistente de voz: menos de 10 falsas alarmas por cada 100 notas (supuesto del equipo)"
+
+# Referencias de herramientas que usa el reporte y que no están en la lista general (APA 7).
+referencias:
+  - cita: [SimPy]
+    apa: "Team SimPy. (2023). *SimPy: Discrete event simulation for Python* (Versión 4.1) [Software]. https://simpy.readthedocs.io"
+  - cita: [TensorFlow]
+    apa: "Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M., Ghemawat, S., Irving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R., Moore, S., Murray, D. G., Steiner, B., Tucker, P., Vasudevan, V., Warden, P., … Zheng, X. (2016). TensorFlow: A system for large-scale machine learning. En *12th USENIX Symposium on Operating Systems Design and Implementation (OSDI 16)* (pp. 265–283). USENIX Association."
+  - cita: [Keras]
+    apa: "Chollet, F., et al. (2015). *Keras* [Software]. https://keras.io"
+  - cita: [PostgreSQL]
+    apa: "The PostgreSQL Global Development Group. (2023). *PostgreSQL 16 documentation*. https://www.postgresql.org/docs/16/"
+  - cita: [FastAPI]
+    apa: "Ramírez, S. (2018). *FastAPI* [Software]. https://fastapi.tiangolo.com"
+  - cita: [faster-whisper]
+    apa: "SYSTRAN. (2023). *faster-whisper* [Software]. https://github.com/SYSTRAN/faster-whisper"

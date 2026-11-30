@@ -1,0 +1,108 @@
+/* Enlaza · Reporte final · print style (Paged.js, letter). Colours and type from docs/brand.md. */
+:root {
+  --teal: #2AAEAE; --teal-text: #137273; --teal-soft: #E3F5F5;
+  --navy: #3A5B76; --navy-dark: #2C465C; --deep: #1B3349;
+  --sky: #EAF4F8; --sky-soft: #F4F9FB;
+  --ink: #1B2B38; --muted: #4F5F6B;
+  --ok: #1D7447; --warn: #8A5A00; --danger: #B42318;
+}
+
+@page {
+  size: letter;
+  margin: 20mm 18mm 18mm 18mm;
+  @top-left { content: "Enlaza · cuidado coordinado — Reporte final"; font: 600 8pt "Plus Jakarta Sans", sans-serif; color: var(--teal-text); }
+  @top-right { content: string(sectitle); font: 8pt "Atkinson Hyperlegible", sans-serif; color: var(--muted); }
+  @bottom-right { content: counter(page) " de " counter(pages); font: 700 8.5pt "Plus Jakarta Sans", sans-serif; color: var(--navy); }
+  @bottom-left { content: "UNRC · LCDN 2026-2 · Prototipo académico · datos sintéticos"; font: 7.5pt "Atkinson Hyperlegible", sans-serif; color: var(--muted); }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } @bottom-left { content: none; } }
+
+html { font-family: "Enlaza Digits", "Atkinson Hyperlegible", sans-serif; font-size: 9.6pt; line-height: 1.38; color: var(--ink); }
+body { margin: 0; }
+h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", sans-serif; color: var(--navy); line-height: 1.2; }
+p { margin: 0 0 .55em; text-align: justify; hyphens: auto; }
+p, li { orphans: 2; widows: 2; }
+ul, ol { margin: .3em 0 .6em; padding-left: 1.3em; }
+li { margin: .12em 0; }
+strong { color: var(--deep); }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.3pt; background: var(--sky-soft); padding: 0 .2em; border-radius: 3px; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- sections ---------- */
+.section { break-before: page; }
+.runtitle { string-set: sectitle content(text); }
+.sec-title { font-size: 19pt; color: var(--deep); margin: 0 0 4mm; padding-bottom: 2.5mm; border-bottom: 3px solid var(--teal); }
+h2 { font-size: 12.5pt; margin: 1.1em 0 .4em; padding-bottom: .15em; border-bottom: 1.5px solid var(--teal-soft); break-after: avoid; }
+.sec-title + h2, .sec-title + p + h2 { margin-top: .4em; }
+#materias h2 { font-size: 15pt; color: var(--deep); break-before: page; border-bottom: 3px solid var(--teal); margin-top: 0; }
+#materias > h2:first-of-type { break-before: avoid; }
+h3 { font-size: 10.6pt; margin: .85em 0 .3em; color: var(--teal-text); break-after: avoid; }
+h3 + p, h3 + ul, h3 + table { break-before: avoid; }
+.num { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--deep); white-space: nowrap; }
+.missing { background: #fde2df; color: var(--danger); font-weight: 700; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; height: 279.4mm; box-sizing: border-box; padding: 34mm 22mm 18mm; color: #fff;
+  background: linear-gradient(160deg, var(--deep) 0%, var(--navy-dark) 55%, #13636a 100%); position: relative; }
+.cover-logo { width: 88mm; }
+.cover-kicker { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  color: #8fe0e0; margin: 24mm 0 0; font-size: 11pt; }
+.cover-title { color: #fff; font-size: 34pt; font-weight: 800; margin: 3mm 0 5mm; }
+.cover-title span { color: #8fe0e0; }
+.cover-sub { font-size: 13.5pt; max-width: 150mm; margin: 0; color: #e6f1f6; text-align: left; }
+.cover-meta { margin-top: 18mm; font-size: 11pt; color: #e6f1f6; }
+.cover-meta p { margin: .3em 0; text-align: left; }
+.cover-team-h { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; margin-top: 8mm !important; color: #8fe0e0; }
+.cover-team { margin: 2mm 0 0; padding: 0; list-style: none; }
+.cover-team li { font-size: 12pt; padding: 1.8mm 0; border-bottom: 1px solid rgba(255,255,255,.45); width: 120mm; min-height: 6mm; }
+.cover-foot { position: absolute; bottom: 16mm; left: 22mm; right: 22mm; font-size: 9pt; color: #b9d0dc;
+  border-top: 1px solid rgba(255,255,255,.25); padding-top: 4mm; text-align: left; }
+
+/* ---------- index ---------- */
+.toc { break-before: page; }
+.toc-title { font-size: 22pt; color: var(--deep); margin: 0 0 7mm; padding-bottom: 2.5mm; border-bottom: 3px solid var(--teal); }
+.toc ol { list-style: none; padding: 0; margin: 0; counter-reset: sec; }
+.toc li a { display: flex; align-items: baseline; }
+.toc li a span { flex: 0 1 auto; }
+.toc li a::before { content: ""; order: 2; flex: 1; border-bottom: 1px dotted #9db2bf; margin: 0 2mm; transform: translateY(-1mm); }
+.toc li a::after { content: target-counter(attr(href url), page); order: 3; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; color: var(--navy); }
+.toc-l1 { margin-top: 4.2mm; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 11.5pt; color: var(--deep); }
+.toc-l2 { margin-top: 1.4mm; padding-left: 8mm; font-size: 10pt; color: var(--ink); }
+
+/* ---------- tables ---------- */
+table { border-collapse: collapse; width: 100%; margin: .5em 0 .8em; font-size: 8.7pt; line-height: 1.3; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--navy); color: #fff; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; text-align: left; padding: 3.5px 6px; }
+td { border-bottom: 1px solid #d8e4ea; padding: 3px 6px; vertical-align: top; }
+tbody tr:nth-child(even) td { background: var(--sky-soft); }
+th .num { color: #fff; }
+
+/* ---------- figures ---------- */
+figure { margin: .7em auto .8em; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border: 1px solid #c9d7df; border-radius: 5px; }
+figure.ancho img { max-height: 92mm; }
+figure.media { width: 78%; }
+figure.media img { max-height: 78mm; }
+figure.grande img { max-height: 150mm; }
+figure.chica { width: 46%; }
+figure.chica img { max-height: 62mm; }
+figure.celular img { max-height: 92mm; }
+figcaption { font-size: 8.2pt; line-height: 1.3; color: var(--muted); margin-top: 1.5mm; text-align: left; }
+figcaption b { color: var(--navy); }
+figcaption .src { font-style: italic; }
+figure.diagram { border: 1px solid var(--sky); border-radius: 8px; padding: 2mm 3mm; }
+figure.diagram svg { max-width: 100%; height: auto; max-height: 82mm; }
+figure.diagram p, figure.diagram div, figure.diagram span { text-align: center !important; hyphens: none !important; }
+pre.mermaid { background: none; border: 0; padding: 0; margin: 0; white-space: pre; }
+figure.chartfig svg { width: 100%; height: auto; max-height: 52mm; }
+
+.pair { display: flex; gap: 5mm; align-items: flex-start; break-inside: avoid; }
+.pair figure { flex: 1 1 0; margin: .5em 0 .7em; width: auto; }
+.pair figure img { max-height: 66mm; }
+.pair-wide-narrow figure.ancho { flex: 3.2 1 0; }
+.pair-wide-narrow figure.celular { flex: 1 1 0; }
+.pair-wide-narrow figure.celular img { max-height: 70mm; }
+
+/* ---------- references ---------- */
+.refs p { padding-left: 7mm; text-indent: -7mm; margin: 0 0 1.25mm; font-size: 8pt; line-height: 1.25; text-align: left; word-break: break-word; }
