@@ -18,6 +18,13 @@ RUN=(docker run --rm --init --ipc=host --network none --user "$(id -u):$(id -g)"
 R=docs/reporte
 
 [[ -f docs/biblia/out/numeros.json ]] || { echo "Falta docs/biblia/out/numeros.json: corre bash scripts/build_biblia.sh --numeros"; exit 1; }
+echo "== Pull requests fusionados en main (contados desde git al momento del build)"
+git fetch -q origin main 2>/dev/null || echo "  (sin red: se cuenta con la copia local de main)"
+REF=$(git rev-parse -q --verify origin/main >/dev/null && echo origin/main || echo main)
+PRS=$(git log "$REF" --format=%s | grep -cE '\(#[0-9]+\)$' || true)
+mkdir -p "$R/out"
+printf '{"prs_merged": %s, "source": "git log %s: commits squash con (#N) en el título, %s"}\n' "$PRS" "$REF" "$(date +%Y-%m-%d)" > "$R/out/git.json"
+echo "  $PRS pull requests fusionados ($REF)"
 echo "== Imagen (la misma de los demás documentos)"
 docker build -q -t "$IMAGE" docs/biblia/build >/dev/null
 

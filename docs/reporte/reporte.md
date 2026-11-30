@@ -328,7 +328,8 @@ mande al personal por rutas saturadas ni atienda primero lo cercano antes que lo
 ### Qué hicimos
 
 SIRAG-D simula semanas completas de operación de las {{ seed.institutions }} instituciones **con el mismo código de asignación
-que la aplicación**, de modo que sus conclusiones valen para el sistema real. Compara cinco políticas en tres escenarios
+que la aplicación**, de modo que sus conclusiones valen para la lógica de asignación de la aplicación (no para una institución real, que no
+se ha probado). Compara cinco políticas en tres escenarios
 (normal, contingencia en el oriente y contingencia con bloqueo en Iztapalapa):
 
 | Política | Cómo asigna |
@@ -630,7 +631,7 @@ firmado por conveniencia para personas con demencia, con presión para omitir el
 
 El equipo definió el problema, el diseño, las reglas del proyecto, todas las decisiones y la revisión de cada cambio. **La mayor
 parte del código, las pruebas y la documentación técnica la escribió un asistente de programación con IA (Claude Code)** siguiendo
-esas reglas escritas, con un pull request por cambio ({{ git.prs_main }} fusionados), {{ repo.tests_summary }} en el backend y
+esas reglas escritas, con un pull request por cambio ({{ rep.prs_fusionados }} fusionados), {{ repo.tests_summary }} en el backend y
 revisiones en un navegador real. Los commits no llevan una marca automática de IA por decisión del equipo; por eso se declara
 aquí. El riesgo de no entender el propio sistema se atendió con material de estudio y ensayos de la defensa.
 

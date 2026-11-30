@@ -52,6 +52,12 @@ def load_numbers() -> dict[str, dict]:
     extra = yaml.safe_load((REP / "datos.yaml").read_text(encoding="utf-8")) or {}
     for k, v in (extra.get("numeros") or {}).items():
         nums[k] = {"text": str(v["texto"]), "source": v["fuente"]}
+    # Merged pull requests: counted from git by scripts/build_reporte.sh at build time (out/git.json)
+    gitinfo = OUT / "git.json"
+    if not gitinfo.exists():
+        sys.exit("ERROR: falta docs/reporte/out/git.json (lo escribe scripts/build_reporte.sh)")
+    g = json.loads(gitinfo.read_text(encoding="utf-8"))
+    nums["rep.prs_fusionados"] = {"text": str(g["prs_merged"]), "source": g["source"]}
     # Field diagnosis: state computed from the repository (interview summaries in docs/diagnostico/entrevistas/)
     folder = REPO / "docs" / "diagnostico" / "entrevistas"
     n = len([p for p in folder.glob("E*.md")]) if folder.exists() else 0
